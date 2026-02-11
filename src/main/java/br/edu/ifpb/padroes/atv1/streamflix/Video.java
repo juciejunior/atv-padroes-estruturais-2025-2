@@ -1,7 +1,8 @@
 package br.edu.ifpb.padroes.atv1.streamflix;
 
-public class Video {
+import br.edu.ifpb.padroes.atv1.streamflix.video.VideoComponent;
 
+public class Video implements VideoComponent {
     private String id;
     private String title;
     private byte[] data;
@@ -12,18 +13,13 @@ public class Video {
         this.data = data;
     }
 
+    @Override
     public void play() {
         System.out.println("Playing: " + title);
-        // Reproduz o vídeo
     }
 
-    public byte[] getData() {
-        return data;
-    }
-
-    public String getId() {
-        return id;
-    }
+    public byte[] getData() { return data; }
+    public String getId() { return id; }
 
     @Override
     public String toString() {
